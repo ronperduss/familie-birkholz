@@ -1,0 +1,29 @@
+familie-birkholz.de — der fertige Ordner
+=========================================
+
+Was hier liegt, kann unverändert auf den Webspace bei Strato.
+Keine Datenbank, kein PHP, kein Aufbau-Schritt — nur Dateien.
+
+  index.html      Startseite
+  tagebuch.html   alle Einträge
+  familie.html    die vier Steckbriefe
+  wohnung.html    Rundgang durch die Wohnung
+  album.html      alle Bilder nach Themen
+  impressum.html  Pflichtangaben nach § 5 DDG, im Fuss jeder Seite verlinkt
+  stil.css        die gesamte Gestaltung
+  bilder/gross    1600 px, für große Abbildungen
+  bilder/klein     700 px, für Übersichten
+
+Geändert wird nichts von Hand. Die Seite entsteht aus
+  werkzeuge/webseite.py    Aufbau und Gestaltung
+  werkzeuge/tagebuch.py    die Tagebucheinträge
+  werkzeuge/bildindex.py   Titel und Bildunterschriften
+im Projekt ddr-familie. Nach einer Änderung dort neu bauen:
+
+  PYTHONPATH=werkzeuge python3 werkzeuge/webseite.py
+
+Der KI-Hinweis im Fuß jeder Seite ist Pflicht und bleibt stehen.
+
+VOR DEM HOCHLADEN: In impressum.html stehen die Anbieterangaben noch als
+Lücken in eckigen Klammern. Ohne ausgefüllte Angaben darf die Seite nicht
+online — ein geschäftliches Angebot ohne Impressum ist abmahnfähig.
