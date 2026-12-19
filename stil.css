@@ -1,107 +1,181 @@
-
-:root{
-  --papier:#EDE4D0; --papier2:#E4D9C2; --tinte:#2B2620; --grau:#6E6557;
-  --ocker:#C98A2E; --rot:#B03A28; --petrol:#1D6460;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --masch:"American Typewriter","Courier New",Courier,monospace;
-}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--papier); color:var(--tinte); overflow-x:hidden;
-  font:17px/1.65 var(--serif);
-  background-image:
-    radial-gradient(circle at 20% 15%, rgba(0,0,0,.025) 0 1px, transparent 1px),
-    radial-gradient(circle at 70% 60%, rgba(0,0,0,.02) 0 1px, transparent 1px);
-  background-size:7px 7px, 11px 11px;
+:root{--tinte:#233f36;--text:#352e25;--rost:#a63d22;--akzent:#c4562b;--papier:#fcf6e8;--rand:#d0c3aa;--zart:#615a4a;--titel:Georgia,"Iowan Old Style",serif;--schrift:"Avenir Next","Trebuchet MS",Arial,sans-serif;--hand:"Bradley Hand","Segoe Print",cursive}
+body{margin:0;color:var(--text);background:var(--papier) url(papier.svg);font:17px/1.6 var(--schrift);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rost);outline-offset:5px}
+img{display:block;width:100%;height:auto}
+figure,h1,h2,h3,p{margin:0}
+p+p{margin-top:1em}
+h1,h2,h3,.marke{font-family:var(--titel);color:var(--tinte);font-weight:bold;line-height:1.07;letter-spacing:-.043em;text-wrap:balance}
+h1{font-size:clamp(50px,5.6vw,80px)}
+h2{font-size:clamp(32px,3.3vw,49px)}
+h3{font-size:clamp(24px,2.1vw,33px);letter-spacing:-.035em}
+.breite{width:min(87%,1150px);margin:auto}
+.skip{position:absolute;top:-100px;background:white;padding:10px;z-index:5}
+.skip:focus{top:0}
+header{border-bottom:1px solid var(--rand)}
+.kopf,.marke,.ig,nav,.lesen,.mehr,.aktion,.zeit,.rubrik,.spiel,.abschnitt,.trenner,.weiter,.fuss,.filter,.termin a{display:flex;align-items:center}
+.kopf,.abschnitt,.weiter,.fuss{justify-content:space-between}
+.kopf{min-height:103px;gap:15px}
+.marke{font-size:clamp(26px,2.38vw,36px);white-space:nowrap;gap:9px;letter-spacing:-.052em}
+.marke img{width:clamp(51px,4.7vw,68px);margin-left:-5px}
+nav{gap:clamp(17px,2.3vw,37px)}
+nav a,.ig{color:var(--tinte);font-size:15px;font-weight:600;position:relative}
+nav a:hover,nav a[aria-current],.ig:hover,.links a:hover,.weiter a:hover,.karte:hover h3,.termin a:hover{color:var(--rost)}
+nav a[aria-current]::after{content:"";position:absolute;left:1%;width:99%;height:3px;bottom:-6px;background:var(--akzent);border-radius:95% 35%;transform:rotate(-2deg)}
+.ig{font-size:14px;gap:8px}
+.insta,.pfeil{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.stern,.blume{width:22px;height:22px;color:var(--akzent);flex:none}
+.blume{width:33px;height:33px}
+.zeit,.rubrik,.klein,.rolle,.wer,.rand,.intern,.termin small{font-size:13px;font-weight:650;letter-spacing:.08em}
+.zeit,.rubrik,.intern{text-transform:uppercase;gap:11px;color:var(--rost);letter-spacing:.115em}
+.heute{display:grid;grid-template-columns:46fr 50fr;gap:5%;align-items:center;padding:clamp(56px,5.5vw,86px) 1.15% clamp(42px,4.3vw,72px) 0}
+.aufmacher h1{font-size:clamp(70px,7vw,102px);letter-spacing:-.058em;line-height:.99;margin:25px 0}
+.aufmacher.lang h1{font-size:clamp(56px,5vw,75px);line-height:1.06}
+.aufmacher h1 em{color:var(--rost);font-weight:normal;letter-spacing:-.05em}
+.einstieg,.titel>p:not(.rubrik),.vor{font:clamp(20px,1.63vw,25px)/1.52 var(--titel);letter-spacing:-.011em;max-width:37ch;text-wrap:pretty}
+.aktion{gap:clamp(16px,2.2vw,34px);margin-top:34px;flex-wrap:wrap}
+.lesen{background:var(--rost);font-size:16px;line-height:1.35;padding:16px 21px;color:#fff9ed;font-weight:600;border-radius:4px;gap:18px;box-shadow:0 2px 0 #742816}
+.lesen:hover{background:#863018}
+.pfeil{transition:transform .18s ease}
+a:hover .pfeil{transform:translateX(4px)}
+.spiel{cursor:pointer;background:transparent;border:none;font:600 14px var(--schrift);padding:9px 0;gap:8px;color:var(--tinte)}
+.ton{display:grid;place-items:center;width:34px;height:34px;border:1.4px solid currentColor;border-radius:50%}
+.ton:after{content:"";border:solid transparent;border-width:6px 0 6px 9px;border-left-color:currentColor;margin-left:3px}
+.laeuft .ton:after{width:5px;height:11px;border:solid currentColor;border-width:0 3px;margin:0}
+.spiel:hover,.laeuft{color:var(--rost)}
+.welle{display:none}
+.abdruck{position:relative;background:#fffcf4 url(papier.svg);padding:13px 13px 0;box-shadow:0 16px 26px -12px #50382144,0 1px 5px #62452831;transform:rotate(2.2deg);width:100%;margin:auto}
+.abdruck:before{content:"";width:31%;height:36px;background:repeating-linear-gradient(90deg,#e1c98b46 0 1px,transparent 1px 3px),#e2cb94a9;position:absolute;top:-14px;left:34%;z-index:1;transform:rotate(-6.5deg);clip-path:polygon(0 0,100% 1%,99% 10%,100% 19%,99% 26%,100% 40%,99% 54%,100% 64%,99% 73%,100% 87%,99% 100%,0 100%,1% 88%,0 79%,1% 66%,0 53%,1% 45%,0 34%,1% 17%);pointer-events:none}
+.abdruck img{aspect-ratio:1.18;object-fit:cover}
+.abdruck figcaption,.handschrift{font:clamp(20px,1.8vw,27px)/1.1 var(--hand);text-align:center;padding:15px 0 17px;color:#3f463d}
+.trenner{gap:17px}
+.trenner:before,.trenner:after{content:"";flex:1;background:var(--rand);height:1px}
+.abschnitt{margin:24px 0 26px}
+.mehr{gap:10px;font-size:16px;font-weight:650;color:var(--rost);width:fit-content}
+.mehr:hover,.links a:hover,.weiter a:hover{text-decoration:underline;text-underline-offset:5px}
+.karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 2.8%}
+.karte{display:block}
+.fenster{overflow:hidden;background:#e7ddc7;border-radius:3px;aspect-ratio:1.53}
+.fenster img{height:100%;object-fit:cover;transition:transform .4s}
+.karte:hover img{transform:scale(1.035)}
+.karte .klein{display:block;margin:16px 0 7px;color:var(--rost);letter-spacing:.055em}
+.kennen{display:grid;grid-template-columns:1fr 1fr;gap:8%;border-top:1px solid var(--rand);padding:54px 0 10px;margin-top:65px}
+.kennen h2{margin:14px 0;font-size:clamp(32px,3vw,43px)}
+.kennen .mehr,.brief .mehr{margin-top:23px}
+footer{border-top:1px solid var(--rand);margin-top:75px;background:#eddab837}
+.fuss{padding:42px 0;gap:27px;font-size:14px;color:var(--zart)}
+.fuss .marke{font-size:25px}
+.fuss .marke img{width:44px}
+.fuss .klein{letter-spacing:0;font-weight:500;line-height:1.8}
+.links{display:grid;gap:4px;font-weight:600;color:var(--tinte)}
+/* Eintrag und Archiv */
+.geschichte{display:grid;grid-template-columns:54fr 38fr;align-items:start;gap:8%;padding:75px 2% 54px 0}
+.brief h1{margin:24px 0 28px;font-size:clamp(47px,4.5vw,70px)}
+.brief p,.bestand p:not(.rolle,.vor),figcaption{font:21px/1.57 var(--titel);text-wrap:pretty}
+.brief p+p{margin-top:.8em}
+.handschrift{text-align:left;color:var(--rost);font-size:33px;transform:rotate(-3deg);transform-origin:left;padding:22px 0 0}
+.abdruck.hoch{margin:20px auto}
+.hoch img{aspect-ratio:auto;max-height:73vh;object-fit:contain}
+.weiter{border-block:1px solid var(--rand);padding:26px 0;font-weight:600;color:var(--rost);gap:20px}
+.weiter a{flex:1}
+.weiter a:last-child{text-align:right}
+.titel,.bestand{padding-top:60px}
+.titel h1,.bestand h1{margin:14px 0 17px}
+.titel>p:not(.rubrik),.vor{max-width:54ch}
+.monat h2,.album>h3{margin:48px 0 27px;padding-top:29px;border-top:1px solid var(--rand)}
+.filter{gap:20px;align-items:end;margin:32px 0}
+.filter label{color:var(--tinte);font-size:14px;font-weight:600}
+input,select{display:block;border:1px solid #a7987f;background:#fffcf4;padding:10px 15px;border-radius:3px;color:var(--text);font:16px var(--schrift);margin-top:6px;max-width:100%;height:46px}
+input{width:min(100%,330px)}
+.filter span{font-size:15px;line-height:46px}
+/* Die bisherigen Bücher */
+.bestand .linie{border:none;border-top:1px solid var(--rand);margin:38px 0}
+.kopf-person,.wohnung figure,.familie figure{display:grid;grid-template-columns:35fr 58fr;align-items:center;gap:7%;margin:55px auto;max-width:940px}
+.kopf-person:nth-child(odd),.wohnung figure:nth-of-type(even){grid-template-columns:58fr 35fr}
+.kopf-person:nth-child(odd) .abzug,.wohnung figure:nth-of-type(even) .abzug{order:1;transform:rotate(1.5deg)}
+.abzug{display:block;position:relative;padding:10px 10px 0;background:#fffcf5;box-shadow:0 5px 13px #593a1d24;transform:rotate(-1.3deg)}
+.rand{display:block;text-align:right;font:12px/2.5 monospace;color:#745e46;padding-right:3px}
+.rolle,.wer{display:block;color:var(--rost);font:600 14px/1.55 var(--schrift);margin:10px 0 16px;letter-spacing:.02em}
+.bestand h3{font-size:38px}
+.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
+.drei .abzug{transform:none}
+.drei img{aspect-ratio:1.3;object-fit:cover;object-position:50% 34%}
+.album .linie{display:none}
+.album figcaption{font-size:17px;line-height:1.5;margin:20px 4px 0}
+.album .wer{font-size:13px;margin:9px 0}
+.impressum{max-width:760px;margin:auto;overflow-wrap:anywhere}
+.impressum h3{font-size:28px;margin:30px 0 16px}
+.intern{display:block;background:var(--tinte);color:var(--papier);text-align:center;padding:8px 12px;font-size:12px}
+.termin{display:grid;grid-template-columns:31fr 49fr 20fr;border-bottom:1px solid var(--rand);padding:15px 0;align-items:center;gap:18px}
+.termin a{gap:17px;color:var(--tinte);font:600 22px/1.2 var(--titel)}
+.termin a:last-child{justify-content:end;font:600 15px var(--schrift);color:var(--rost)}
+.termin small{display:block;color:var(--zart);font:14px/1.8 var(--schrift)}
+.termin img{width:89px;height:69px;object-fit:cover}
+.titel+.termin{margin-top:32px;border-top:1px solid var(--rand)}
+@media(max-width:1100px){
+.breite{width:90%}.ig span{display:none}.heute{grid-template-columns:48fr 48fr;gap:4%}.aktion{gap:15px}.lesen{font-size:15px;padding:14px 15px;gap:12px}.musikname{font-size:13px}.ig svg{width:24px;height:24px}.aufmacher h1{font-size:clamp(54px,7vw,72px)}.fuss{flex-wrap:wrap}
 }
-.blatt{max-width:860px; margin:0 auto; padding:0 22px 70px}
-
-/* ---- Kopf ---- */
-header{padding:42px 0 0; text-align:center}
-header .ort{font:400 10px/1 var(--masch); letter-spacing:.34em; text-transform:uppercase;
-  color:var(--grau)}
-header h1{font:400 40px/1.05 var(--serif); letter-spacing:.015em; margin:14px 0 6px}
-header .unter{font:italic 15px/1.5 var(--serif); color:var(--grau); margin:0}
-nav{margin:26px 0 0; border-top:1px solid rgba(43,38,32,.25);
-  border-bottom:1px solid rgba(43,38,32,.25); padding:11px 0;
-  display:flex; flex-wrap:wrap; justify-content:center; gap:0 4px}
-nav a{font:400 11px/1 var(--masch); letter-spacing:.2em; text-transform:uppercase;
-  color:var(--tinte); text-decoration:none; margin:0 11px; display:inline-block; padding:3px 0}
-nav a:hover{color:var(--rot)}
-nav a[aria-current]{color:var(--rot); border-bottom:2px solid var(--ocker)}
-
-/* ---- Überschriften ---- */
-.blatt a{color:var(--rot); text-decoration:none;
-  border-bottom:1px solid rgba(176,58,40,.4); padding-bottom:1px}
-.blatt a:hover{border-bottom-color:var(--rot)}
-nav a,footer a{border-bottom:0}
-h2{font:400 27px/1.2 var(--serif); margin:46px 0 4px}
-h2 + .vor{font:italic 15px/1.5 var(--serif); color:var(--grau); margin:0 0 22px}
-h3{font:400 20px/1.3 var(--serif); margin:30px 0 6px}
-.linie{border:0; border-top:2px solid var(--ocker); width:54px; margin:16px 0 26px}
-
-/* ---- Abzug ---- */
-figure{margin:0 0 30px}
-img{max-width:100%; height:auto}
-.schief1,.schief2{margin-bottom:38px}
-.abzug{background:#fff; padding:11px 11px 0; display:block;
-  box-shadow:0 1px 0 rgba(43,38,32,.18), 0 7px 16px rgba(43,38,32,.10)}
-.abzug img{display:block; width:100%; height:auto; max-height:76vh; object-fit:cover;
-  object-position:center}
-.abzug .rand{font:400 9px/1 var(--masch); color:#C06A2A; letter-spacing:.14em;
-  text-align:right; padding:7px 2px 8px}
-figcaption{font:15px/1.55 var(--serif); color:var(--tinte); margin:11px 2px 0}
-figcaption .wer{font:400 10px/1 var(--masch); letter-spacing:.18em; text-transform:uppercase;
-  color:var(--grau); display:block; margin-top:7px}
-.schief1{transform:rotate(-.5deg)} .schief2{transform:rotate(.6deg)}
-
-/* ---- Tagebuch ---- */
-.eintrag{margin:0 0 54px; padding:0 0 40px; border-bottom:1px solid rgba(43,38,32,.18)}
-.eintrag:last-child{border-bottom:0}
-.datum{font:400 11px/1 var(--masch); letter-spacing:.22em; text-transform:uppercase;
-  color:var(--rot)}
-.eintrag h3{margin:9px 0 2px; font-size:24px}
-.feder{font:400 10px/1 var(--masch); letter-spacing:.18em; text-transform:uppercase;
-  color:var(--grau); margin:0 0 18px}
-.eintrag p{margin:0 0 15px}
-.eintrag .abzug{margin:22px 0 6px}
-
-/* ---- Raster ---- */
-.zwei{display:grid; grid-template-columns:1fr 1fr; gap:26px}
-.drei{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
-.drei figcaption{font-size:13.5px; line-height:1.45}
-.drei figcaption .wer{display:none}
-
-/* ---- Steckbrief ---- */
-.kopf-person{display:grid; grid-template-columns:200px 1fr; gap:26px; align-items:start;
-  margin:0 0 38px}
-.kopf-person .abzug{margin:0}
-.kopf-person h3{margin:0 0 2px; font-size:25px}
-.rolle{font:400 10px/1.5 var(--masch); letter-spacing:.14em; text-transform:uppercase;
-  color:var(--grau); margin:0 0 12px}
-.kopf-person p{margin:0 0 11px}
-
-/* ---- Kasten ---- */
-.kasten{background:var(--papier2); border-left:3px solid var(--petrol);
-  padding:17px 20px; margin:30px 0; font-size:15.5px}
-.kasten h4{font:400 11px/1 var(--masch); letter-spacing:.2em; text-transform:uppercase;
-  color:var(--petrol); margin:0 0 9px}
-.kasten p{margin:0}
-
-/* ---- Fuß ---- */
-footer{border-top:1px solid rgba(43,38,32,.25); margin-top:56px; padding:20px 0 0;
-  font:13px/1.6 var(--serif); color:var(--grau)}
-footer .ki{font:400 10px/1.7 var(--masch); letter-spacing:.07em; color:var(--grau);
-  background:var(--papier2); padding:11px 14px; margin:0 0 14px; border-left:3px solid var(--ocker)}
-footer a{color:var(--grau)}
-
-@media (max-width:640px){
-  body{font-size:16px}
-  header h1{font-size:31px}
-  nav a{margin:0 7px; font-size:10px}
-  .zwei,.drei{grid-template-columns:1fr}
-  .kopf-person{grid-template-columns:1fr; gap:14px}
-  .kopf-person .abzug{max-width:210px}
-  .schief1,.schief2{transform:none}
+@media(max-width:920px){
+.kopf{min-height:84px}nav{gap:17px}nav a{font-size:14px}
+.zeit{font-size:11.5px;letter-spacing:.07em}
+.abdruck{padding:9px 9px 0}.abdruck figcaption{font-size:19px;padding:12px 0}
+.heute{padding-top:48px}.aufmacher h1,.aufmacher.lang h1{font-size:6.4vw;margin:19px 0}
+.aktion{margin-top:22px}.musikname{display:none}.einstieg{font-size:19px}
+.geschichte{gap:5%;padding-top:48px}.brief p,.bestand p:not(.rolle,.vor),figcaption{font-size:19px}
+.drei{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kopf-person,.kopf-person:nth-child(odd){align-items:start}
+.termin{font-size:15px}.termin a{font-size:18px}
 }
+@media(max-width:760px){
+.breite{width:min(89%,540px)}
+.kopf{display:grid;grid-template-columns:1fr auto;gap:1px 5px;padding-top:10px}
+.marke{font-size:27px;gap:6px}.marke img{width:47px}nav{order:3;grid-column:1/-1;justify-content:space-between;padding:12px 0 15px;gap:4px}nav a{font-size:clamp(12.5px,3.55vw,15px)}
+.heute{display:flex;flex-direction:column;align-items:stretch;padding:30px 0 22px}
+.aufmacher{display:contents}.zeit{order:0;gap:8px;font-size:clamp(11px,3vw,13px);letter-spacing:.06em}.stern{width:18px;height:18px}
+.aufmacher h1,.aufmacher.lang h1{order:1;font-size:clamp(42px,11vw,61px);line-height:1.04;margin:13px 0 27px;letter-spacing:-.054em}
+.aufmacher h1 br{display:none}.aufmacher h1 em:before{content:" "}
+.abdruck{order:2;width:96%;transform:rotate(1.6deg);padding:8px 8px 0}
+.abdruck:before{height:24px;top:-11px}.abdruck figcaption{padding:11px 0 13px;font-size:19px}
+.einstieg{order:3;font-size:20px;line-height:1.44;margin:26px 0 0}.aktion{order:4;justify-content:space-between;gap:12px;margin:19px 0 4px;flex-wrap:nowrap}
+.lesen{font-size:14px;gap:10px;padding:14px}.musikname{display:block;font-size:12px}.spiel{gap:5px}.ton{width:30px;height:30px}
+.trenner{gap:12px;margin:12px 0}.blume{width:26px;height:26px}
+.abschnitt{margin:16px 0}.abschnitt h2{font-size:clamp(24px,6.8vw,33px)}.abschnitt .mehr{font-size:13px;gap:5px}.pfeil{width:17px;height:17px}
+.karten{grid-template-columns:1fr;gap:0}
+.karte{display:grid;grid-template-columns:33% 1fr;gap:5px 16px;align-items:center;margin:10px 0}
+.fenster{aspect-ratio:1.25;grid-row:span 2}.karte .klein{font-size:11.5px;margin:0;letter-spacing:0;align-self:end}
+.karte h3{font-size:clamp(21px,5.6vw,27px);align-self:start}
+.kennen,.geschichte,.kopf-person,.wohnung figure,.familie figure,.kopf-person:nth-child(odd),.wohnung figure:nth-of-type(even),.drei{display:block}
+.kennen{margin-top:30px;padding:30px 0 0}.kennen>div+div{margin-top:32px}.kennen .mehr{margin-top:12px}
+.fuss{display:grid;gap:18px;padding:30px 0}footer{margin-top:40px}
+.geschichte,.titel,.bestand{padding:34px 0 0}.brief h1,h1{font-size:clamp(40px,10.5vw,56px);margin:14px 0 20px}
+.hoch img{max-height:none}.abdruck.hoch{width:87%;margin:47px auto 34px}
+.weiter{font-size:14px;gap:9px}.filter{flex-wrap:wrap;gap:10px 22px}.filter label:first-child,.filter input{width:100%}.filter span{font-size:14px}
+.monat h2,.album>h3{margin:27px 0 14px;padding-top:24px;font-size:30px}
+.kopf-person,.wohnung figure,.familie figure{margin:38px auto}.abzug{margin:0 auto 26px;width:94%}.abzug img{max-height:68vh;object-fit:contain}
+.album figure{margin:32px 0}.album .abzug{margin:0;width:100%}.album .abzug img{object-fit:cover}
+.termin{grid-template-columns:1fr auto;gap:10px}.termin time{grid-column:1/-1}.termin time small{display:none}.termin a{gap:10px}.termin img{width:54px;height:57px}.termin a:last-child{gap:4px;font-size:13px}
+}
+@media(max-width:380px){.musikname{display:none}.aktion{justify-content:start}.marke{font-size:24px}.abschnitt .pfeil{display:none}.karte .klein{font-size:10px}.termin img{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.themen{display:flex;align-items:center;gap:7px 17px;flex-wrap:wrap;font-size:15px;margin-top:-9px;color:var(--tinte)}
+.themen button{padding:3px 0;background:none;color:var(--rost);border:0;border-bottom:1px solid var(--rand);font:500 15px var(--schrift);cursor:pointer}
+.themen button:is(:hover,[aria-pressed=true]){border-color:var(--rost);box-shadow:0 1px var(--rost)}
+.album .mehr{margin-top:19px}
+#instagram{margin-top:60px;border-top:1px solid var(--rand);padding-top:30px}
+#instagram>h3{margin-bottom:26px}
+#instagram .karte h3{font-size:clamp(22px,2vw,29px)}
+#instagram .fenster img{aspect-ratio:auto;height:100%}
+.album .abzug img{object-position:center 30%}
+@media(min-width:761px){.aufmacher:not(.lang) h1{max-width:10ch}}
+@media(max-width:760px){.aufmacher h1{margin-top:12px}.aktion{justify-content:flex-start;gap:18px}.themen{font-size:14px;gap:8px 13px}.themen button{font-size:14px}.themen strong{width:100%}#instagram .karte h3{font-size:18px}.ablauf .termin{gap:10px}}
+.marke small{display:block;color:var(--rost);font:600 clamp(10px,.85vw,12px)/1.35 var(--schrift);margin-top:5px;letter-spacing:.055em}
+.fuss .marke small{display:none}
+@media(max-width:760px){.marke small{margin-top:2px;font-size:10px}.kopf{padding-top:12px}.marke img{width:50px}}
+@media(max-width:340px){.marke small{letter-spacing:0;font-size:9.5px}}
+/* Bei den Hochformaten Gesichter und Gegenstände gemeinsam im Bild halten. */
+.abdruck.markenfoto{max-width:426px}
+.markenfoto img{aspect-ratio:.77}
+@media(max-width:760px){.abdruck.markenfoto{width:80%;max-width:325px}}
